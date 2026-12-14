@@ -8,6 +8,7 @@ import TrustStrip from '../components/TrustStrip.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { company, services, reasons, steps } from '../data/site.js';
+import { renovationCleaningGuide } from '../data/renovation-cleaning-guide.js';
 import { businessCleaningGuide } from '../data/business-cleaning-guide.js';
 import { TRACK_LOC, trackContactAttrs } from '../data/tracking.js';
 
@@ -192,16 +193,18 @@ const homeProjects = [
         </div>
       </article>
 
-      <article class="guide-row" data-reveal>
-        <a class="guide-row__media" href={businessCleaningGuide.href} tabindex="-1" aria-hidden="true">
-          <img {...businessCleaningGuide.photo} alt="" sizes="(max-width: 760px) 92vw, 260px" loading="lazy" decoding="async" />
+      {[renovationCleaningGuide, businessCleaningGuide].map((guide) => (
+        <article class="guide-row" data-reveal>
+        <a class="guide-row__media" href={guide.href} tabindex="-1" aria-hidden="true">
+          <img {...guide.photo} alt="" sizes="(max-width: 760px) 92vw, 260px" loading="lazy" decoding="async" />
         </a>
         <div class="guide-row__copy">
-          <p class="guide-row__meta">{businessCleaningGuide.category}</p>
-          <h3><a href={businessCleaningGuide.href}>{businessCleaningGuide.title}</a></h3>
+          <p class="guide-row__meta">{guide.category}</p>
+          <h3><a href={guide.href}>{guide.title}</a></h3>
         </div>
         <span class="guide-row__arrow" aria-hidden="true"><Icon name="arrow" size={22} /></span>
       </article>
+      ))}
     </div>
   </section>
 

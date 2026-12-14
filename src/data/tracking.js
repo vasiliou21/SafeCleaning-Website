@@ -13,6 +13,7 @@ export const TRACK_LOC = {
   HERO_SERVICE: 'hero_service',
   CTA_BAND: 'cta_band',
   CONTACT_PAGE: 'contact_page',
+  GUIDE: 'guide',
   FOOTER: 'footer',
   STICKY_BAR: 'sticky_bar',
   THANK_YOU: 'thank_you',

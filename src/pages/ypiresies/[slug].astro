@@ -257,6 +257,17 @@ const serviceCtaLabel = isInspectionFocused ? 'Κλείστε δωρεάν αυ�
 
   {projectExamples.length > 0 && <ProjectPhotos title="Φωτογραφίες έργων" items={projectExamples} />}
 
+  {service.slug === 'archikoi-katharismoi' && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head" style="margin-bottom: 0;">
+          <h2>Ανακαινίζετε;</h2>
+          <p>Διαβάστε τον οδηγό μας για τον <a href="/blog/katharismos-meta-apo-anakainisi/" style="color: var(--teal-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 4px;">καθαρισμό μετά από ανακαίνιση</a>: τι περιλαμβάνει, πότε γίνεται και τι επηρεάζει το κόστος.</p>
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- STATEMENT band (brand refrain) -->
   <section class="statement">
     <div class="wrap">

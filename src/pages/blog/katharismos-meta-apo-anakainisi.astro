@@ -1,0 +1,350 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import GoogleRating from '../../components/GoogleRating.astro';
+import Icon from '../../components/Icon.astro';
+import { company } from '../../data/site.js';
+import { projectPhotos } from '../../data/project-photos.js';
+import { TRACK_LOC, trackContactAttrs } from '../../data/tracking.js';
+import { renovationCleaningGuide as guide } from '../../data/renovation-cleaning-guide.js';
+
+const title = 'Καθαρισμός μετά από Ανακαίνιση: Τι Περιλαμβάνει & Κόστος';
+const site = Astro.site ?? new URL('https://safecleaning.gr');
+const absolute = (path) => new URL(path, site).href;
+
+const toc = [
+  ['perilamvanei', 'Τι περιλαμβάνει'],
+  ['epifaneies', 'Σκόνη, στόκος και μπογιές'],
+  ['pote', 'Πότε να γίνει'],
+  ['kostos', 'Τι επηρεάζει το κόστος'],
+  ['choros', 'Σπίτι, κατάστημα ή γραφείο'],
+  ['prosfora', 'Τι να γράφει η προσφορά'],
+  ['paradosi', 'Έλεγχος στην παράδοση'],
+  ['perioxes', 'Αθήνα και Αττική'],
+  ['faq', 'Συχνές ερωτήσεις'],
+];
+
+const rooms = [
+  ['Κουζίνα', 'Ντουλάπια και συρτάρια μέσα και έξω, πάγκος, πλακάκια, νεροχύτης και εξωτερικές επιφάνειες συσκευών.'],
+  ['Μπάνιο', 'Πλακάκια και αρμοί, είδη υγιεινής, μπαταρίες, καμπίνα ντους και καθρέφτες.'],
+  ['Δωμάτια', 'Ντουλάπες μέσα και έξω, πόρτες και κάσες, σοβατεπί, διακόπτες, πρίζες και φωτιστικά.'],
+  ['Τζάμια και κουφώματα', 'Τζάμια, πλαίσια, οδηγοί και ράγες, όπου μαζεύεται η περισσότερη σκόνη από τις εργασίες.'],
+  ['Δάπεδα', 'Σκούπισμα με απορρόφηση, αφαίρεση υπολειμμάτων και πλύσιμο με προϊόν που ταιριάζει στο υλικό.'],
+  ['Μπαλκόνια και είσοδος', 'Δάπεδο, κάγκελα και σημεία από όπου πέρασαν υλικά και εργαλεία.'],
+];
+
+const residues = [
+  ['Λεπτή σκόνη', 'Πρώτα απορρόφηση, μετά υγρό πανί. Αν βραχεί αμέσως, γίνεται λάσπη που μένει στους αρμούς και στις γωνίες. Συχνά θέλει δεύτερο πέρασμα, γιατί συνεχίζει να κατακάθεται.'],
+  ['Στόκος και κόλλα πλακιδίων', 'Το προϊόν επιλέγεται με βάση το πλακάκι. Τα όξινα καθαριστικά δεν μπαίνουν σε μάρμαρο και άλλες ασβεστολιθικές πέτρες, γιατί αφήνουν μόνιμα σημάδια.'],
+  ['Σταγόνες μπογιάς', 'Στα τζάμια αφαιρούνται με ειδική ξύστρα και υγρή επιφάνεια. Σε πλαστικό, βαμμένο μέταλλο ή λάκα χρειάζεται δοκιμή σε σημείο που δεν φαίνεται.'],
+  ['Ταινίες και αυτοκόλλητα', 'Όσο μένουν στον ήλιο, τόσο πιο δύσκολα βγαίνουν. Ζητήστε από τα συνεργεία να αφαιρέσουν τις προστασίες πριν φύγουν.'],
+  ['Ξύλινο δάπεδο', 'Ελάχιστο νερό και καλά στυμμένο πανί. Ρωτήστε όποιον το τοποθέτησε ή το λούστραρε πότε μπορεί να καθαριστεί.'],
+];
+
+const timeline = [
+  ['Τελειώνουν όλα τα συνεργεία', 'Ηλεκτρολόγος, υδραυλικός, ελαιοχρωματιστής και κουφώματα. Αν γυρίσει κάποιος για τρύπες ή τριψίματα, η σκόνη ξανάρχεται.'],
+  ['Φεύγουν μπάζα και υλικά', 'Ο χώρος πρέπει να είναι άδειος, με νερό και ρεύμα. Συμφωνήστε νωρίς ποιος αναλαμβάνει τα μπάζα.'],
+  ['Γίνεται ο καθαρισμός', 'Από πάνω προς τα κάτω και από το βάθος προς την έξοδο. Τα δάπεδα μένουν για το τέλος.'],
+  ['Μπαίνουν έπιπλα ή εμπόρευμα', 'Σε άδειο χώρο το συνεργείο φτάνει παντού και δεν χρειάζεται να μετακινεί ή να σκεπάζει πράγματα.'],
+];
+
+const costs = [
+  ['Τετραγωνικά και διαρρύθμιση', 'Δύο σπίτια με τα ίδια τετραγωνικά διαφέρουν αν το ένα έχει δύο μπάνια και πολλές ντουλάπες.'],
+  ['Τι άφησαν οι εργασίες', 'Άλλο χρόνο θέλει η σκόνη και άλλο οι στόκοι και οι μπογιές σε κάθε επιφάνεια.'],
+  ['Τζάμια και κουφώματα', 'Μετράει πόσα είναι, αν καθαρίζονται και από τις δύο πλευρές και αν χρειάζεται εξοπλισμός για ύψος.'],
+  ['Ευαίσθητα υλικά', 'Μάρμαρο, ξύλο και ειδικές βαφές θέλουν διαφορετικά προϊόντα και πιο αργή δουλειά.'],
+  ['Πρόσβαση και προθεσμία', 'Όροφος χωρίς ασανσέρ, δύσκολο παρκάρισμα ή παράδοση μέσα σε λίγες ώρες.'],
+];
+
+const spaces = [
+  ['Σπίτι', 'Δώστε προτεραιότητα στα σημεία που θα χρησιμοποιήσετε την πρώτη μέρα: κουζίνα, μπάνιο και ντουλάπες από μέσα.'],
+  ['Κατάστημα', 'Ορίστε την ημέρα που έρχεται το εμπόρευμα και δουλέψτε προς τα πίσω. Βιτρίνα, δάπεδο και δοκιμαστήρια τελειώνουν τελευταία.'],
+  ['Γραφείο', 'Ο καθαρισμός γίνεται πριν στηθούν οι υπολογιστές. Θέλουν προσοχή τα κανάλια καλωδίων, τα χωρίσματα και οι γρίλιες του κλιματισμού.'],
+];
+
+const offer = [
+  'Ποιοι χώροι και ποιες επιφάνειες καλύπτονται, μαζί με το εσωτερικό σε ντουλάπια και ντουλάπες.',
+  'Αν τα τζάμια καθαρίζονται μέσα και έξω.',
+  'Αν περιλαμβάνονται στόκοι, μπογιές και κόλλες ή χρεώνονται χωριστά.',
+  'Ποιος φέρνει προϊόντα και εξοπλισμό.',
+  'Ποιος απομακρύνει μπάζα και συσκευασίες.',
+  'Ημέρα έναρξης, ώρα παράδοσης και τελικό ποσό με ΦΠΑ.',
+];
+
+const handover = [
+  'Περάστε το χέρι πάνω από πόρτες, κάσες και ντουλάπια.',
+  'Ανοίξτε συρτάρια και ντουλάπες και κοιτάξτε τις γωνίες.',
+  'Δείτε τα τζάμια με φως από το πλάι.',
+  'Κοιτάξτε τους αρμούς στα πλακάκια όταν στεγνώσουν.',
+  'Ελέγξτε τις ράγες στα κουφώματα και τις γρίλιες.',
+  'Ανοίξτε τις βρύσες και δείτε αν τα σιφόνια τραβάνε κανονικά.',
+];
+
+const faq = [
+  ['Πόσο κοστίζει ο καθαρισμός μετά από ανακαίνιση;', 'Εξαρτάται από τα τετραγωνικά, τα υπολείμματα, τα τζάμια, τα υλικά και την προθεσμία. Για αυτό δίνουμε τιμή μετά από αυτοψία, που γίνεται χωρίς χρέωση και χωρίς δέσμευση.'],
+  ['Πόση ώρα χρειάζεται;', 'Εξαρτάται από το μέγεθος του χώρου, τα υπολείμματα και τα άτομα του συνεργείου. Στην αυτοψία ζητήστε εκτίμηση για τη διάρκεια και την ώρα παράδοσης.'],
+  ['Διαφέρει από έναν γενικό καθαρισμό σπιτιού;', 'Ναι. Ο γενικός καθαρισμός αφορά σπίτι που κατοικείται. Μετά από ανακαίνιση υπάρχουν οικοδομική σκόνη, στόκοι, κόλλες και μπογιές, που θέλουν άλλη σειρά εργασιών και άλλα προϊόντα.'],
+  ['Χρειάζεται και σε μικρή ανακαίνιση;', 'Αν άλλαξε μόνο το μπάνιο ή η κουζίνα, η σκόνη συνήθως έχει φτάσει και στους διπλανούς χώρους. Μπορείτε να ζητήσετε προσφορά για τον χώρο των εργασιών και χωριστά για τους υπόλοιπους.'],
+  ['Μπορώ να μπω στο σπίτι την ίδια μέρα;', 'Συνήθως ναι, όταν στεγνώσουν τα δάπεδα. Αν υπάρχει φρέσκια βαφή, λούστρο ή σιλικόνη, ακολουθήστε τον χρόνο που έδωσε ο τεχνίτης.'],
+];
+
+const articleLd = {
+  '@context': 'https://schema.org', '@type': 'Article',
+  headline: guide.title, description: guide.excerpt, inLanguage: 'el-GR',
+  author: { '@type': 'Organization', name: company.name },
+  publisher: { '@type': 'Organization', name: company.name, logo: { '@type': 'ImageObject', url: absolute(company.logo) } },
+  image: absolute(guide.photo.src), mainEntityOfPage: absolute(guide.href),
+};
+const faqLd = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faq.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
+};
+const crumbsLd = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [['Αρχική', '/'], ['Οδηγοί', '/blog/'], ['Καθαρισμός μετά από ανακαίνιση', guide.href]]
+    .map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: absolute(path) })),
+};
+const phoneAttrs = trackContactAttrs(TRACK_LOC.GUIDE, { phoneType: 'mobile' });
+---
+<Base title={title} description={guide.excerpt} image={guide.photo.src}>
+  {[articleLd, faqLd, crumbsLd].map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
+
+  <article class="rg">
+    <header class="rg-hero">
+      <div class="wrap rg-hero__grid">
+        <div>
+          <p class="rg-crumbs"><a href="/">Αρχική</a> / <a href="/blog">Οδηγοί</a> / Αρχικοί καθαρισμοί</p>
+          <h1>{guide.title}</h1>
+          <p class="rg-hero__intro">Ο καθαρισμός μετά από ανακαίνιση αφαιρεί τη σκόνη, τους στόκους και τις μπογιές που αφήνουν τα συνεργεία, ώστε ο χώρος να είναι έτοιμος για χρήση. Εδώ θα δείτε τι να ζητήσετε, πότε να τον κλείσετε και τι αλλάζει την τιμή.</p>
+          <div class="rg-actions">
+            <a href="/epikoinonia" class="btn btn--solid">Κλείστε δωρεάν αυτοψία</a>
+            <a href={`tel:${company.phoneMobileHref}`} class="btn btn--outline" {...phoneAttrs}><Icon name="phone" size={18} stroke={2} /> {company.phoneMobile}</a>
+          </div>
+          <GoogleRating />
+        </div>
+        <img class="rg-hero__img" {...guide.photo} sizes="(max-width: 920px) 92vw, 460px" fetchpriority="high" />
+      </div>
+    </header>
+
+    <div class="wrap rg-layout">
+      <aside class="rg-side">
+        <nav class="rg-toc" aria-label="Περιεχόμενα άρθρου">
+          <details open>
+            <summary>Περιεχόμενα</summary>
+            <ol>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol>
+          </details>
+        </nav>
+        <div class="rg-card">
+          <p class="rg-card__title">Προσφορά για τον χώρο σας</p>
+          <p>Ερχόμαστε, βλέπουμε τι χρειάζεται και σας δίνουμε τιμή. Η αυτοψία είναι δωρεάν.</p>
+          <a href="/epikoinonia" class="btn btn--solid">Ζητήστε προσφορά</a>
+          <a href={`tel:${company.phoneMobileHref}`} class="rg-card__tel" {...phoneAttrs}><Icon name="phone" size={17} stroke={2} /> {company.phoneMobile}</a>
+        </div>
+      </aside>
+
+      <div class="rg-body">
+        <section class="rg-summary" aria-labelledby="rg-summary-title">
+          <h2 id="rg-summary-title">Με λίγα λόγια</h2>
+          <ul>
+            <li><b>Τι είναι:</b> ο πρώτος καθαρισμός πριν μπουν έπιπλα ή εμπόρευμα.</li>
+            <li><b>Πότε γίνεται:</b> αφού φύγουν όλα τα συνεργεία και τα μπάζα.</li>
+            <li><b>Τι αλλάζει την τιμή:</b> τετραγωνικά, υπολείμματα, τζάμια, υλικά και προθεσμία.</li>
+            <li><b>Τι να ζητήσετε:</b> γραπτή λίστα εργασιών και τελικό ποσό με ΦΠΑ.</li>
+          </ul>
+        </section>
+
+        <section id="perilamvanei">
+          <h2>Τι περιλαμβάνει ο καθαρισμός μετά από ανακαίνιση</h2>
+          <p>Η σκόνη από τα τριψίματα δεν μένει μόνο στο πάτωμα. Μπαίνει σε ντουλάπια, ράγες και πρίζες, ακόμα και σε δωμάτια που δεν είχαν εργασίες. Μια πλήρης λίστα καλύπτει τα παρακάτω.</p>
+          <dl class="rg-rows">{rooms.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          <p>Δείτε και την υπηρεσία μας για <a href="/ypiresies/archikoi-katharismoi/">αρχικούς καθαρισμούς νεόδμητων και ανακαινισμένων χώρων</a>.</p>
+        </section>
+
+        <section id="epifaneies">
+          <h2>Σκόνη, στόκος και μπογιές: πού χρειάζεται προσοχή</h2>
+          <p>Το λάθος προϊόν μπορεί να χαλάσει μια καινούρια επιφάνεια. Πείτε στο συνεργείο τι υλικά έχετε βάλει, πριν ξεκινήσει.</p>
+          <dl class="rg-rows">{residues.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          <figure>
+            <img {...projectPhotos.bathroom} sizes="(max-width: 920px) 92vw, 720px" loading="lazy" decoding="async" />
+            <figcaption>Στο μπάνιο θέλουν προσοχή οι αρμοί, το τζάμι της καμπίνας και οι μπαταρίες.</figcaption>
+          </figure>
+        </section>
+
+        <section id="pote">
+          <h2>Πότε να κλείσετε τον καθαρισμό</h2>
+          <p>Μιλήστε με το συνεργείο πριν τελειώσουν οι εργασίες, για να υπάρχει διαθέσιμη ημέρα. Η σειρά που βολεύει είναι αυτή:</p>
+          <ol class="rg-steps">{timeline.map(([k, v]) => <li><h3>{k}</h3><p>{v}</p></li>)}</ol>
+        </section>
+
+        <aside class="rg-cta" aria-label="Δωρεάν αυτοψία">
+          <div>
+            <p class="rg-cta__title">Τελειώνουν οι εργασίες σας;</p>
+            <p>Πείτε μας την περιοχή, τα τετραγωνικά και πότε θέλετε τον χώρο έτοιμο.</p>
+          </div>
+          <a href="/epikoinonia" class="btn btn--light">Κλείστε δωρεάν αυτοψία</a>
+        </aside>
+
+        <section id="kostos">
+          <h2>Τι επηρεάζει το κόστος</h2>
+          <p>Οι τιμές ανά τετραγωνικό που θα βρείτε στο διαδίκτυο είναι μόνο μια πρώτη ένδειξη. Το τελικό ποσό εξαρτάται από τον χρόνο και τα άτομα που χρειάζονται, και αυτά αλλάζουν για πέντε λόγους:</p>
+          <dl class="rg-rows">{costs.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          <p>Για να συγκρίνετε δύο προσφορές, δώστε και στα δύο συνεργεία την ίδια λίστα εργασιών. Δείτε πιο κάτω <a href="#prosfora">τι πρέπει να γράφει η προσφορά</a>.</p>
+        </section>
+
+        <section id="choros">
+          <h2>Σπίτι, κατάστημα ή γραφείο: τι αλλάζει</h2>
+          {spaces.map(([k, v]) => <><h3>{k}</h3><p>{v}</p></>)}
+        </section>
+
+        <section id="prosfora">
+          <h2>Τι πρέπει να γράφει η προσφορά</h2>
+          <ul class="rg-ticks">{offer.map((t) => <li><Icon name="check" size={18} stroke={2.2} /> <span>{t}</span></li>)}</ul>
+        </section>
+
+        <section id="paradosi">
+          <h2>Τι να ελέγξετε όταν παραλάβετε τον χώρο</h2>
+          <p>Κάντε έναν γύρο μαζί με το συνεργείο πριν φύγει. Μπορείτε να τσεκάρετε τη λίστα από το κινητό σας.</p>
+          <ul class="rg-checks">{handover.map((t) => <li><label><input type="checkbox" /> <span>{t}</span></label></li>)}</ul>
+        </section>
+
+        <section id="perioxes">
+          <h2>Καθαρισμός μετά από ανακαίνιση σε Αθήνα και Αττική</h2>
+          <p>Η SafeCleaning είναι οικογενειακή επιχείρηση με έδρα την Παλλήνη. Εξυπηρετούμε Γέρακα, Γλυκά Νερά, Παιανία, Αθήνα και την υπόλοιπη Αττική, σε κατοικίες και επαγγελματικούς χώρους.</p>
+          <p>Αν ανοίγετε κατάστημα ή γραφείο, μπορούμε μετά την παράδοση να συνεχίσουμε με σταθερό πρόγραμμα. Διαβάστε <a href="/blog/prosfora-katharismou-epaggelmatikou-chorou/">πώς οργανώνεται ο τακτικός καθαρισμός επαγγελματικών χώρων</a>.</p>
+          <figure class="rg-review">
+            <blockquote lang="el">«Τους συστήνω ανεπιφύλακτα! Γρήγοροι και αποτελεσματικοί!»</blockquote>
+            <figcaption>Konstantina S., κριτική στην Google</figcaption>
+            <GoogleRating />
+          </figure>
+        </section>
+
+        <section id="faq">
+          <h2>Συχνές ερωτήσεις</h2>
+          <div class="article__faq">{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <CtaBand title="Ζητήστε προσφορά για τον χώρο σας" text="Η αυτοψία γίνεται χωρίς χρέωση και χωρίς δέσμευση, σε Αθήνα και Αττική." actionText="Κλείστε δωρεάν αυτοψία" />
+</Base>
+
+<script>
+  // Contents start folded on small screens, open next to the text on wide ones.
+  const toc = document.querySelector<HTMLDetailsElement>('.rg-toc details');
+  if (toc && window.matchMedia('(max-width: 1000px)').matches) toc.open = false;
+
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('.rg-toc a')].map((a) => [a.hash.slice(1), a])
+  );
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) => a.removeAttribute('aria-current'));
+        links.get(e.target.id)?.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-15% 0px -75% 0px' });
+    links.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+  }
+</script>
+
+<style>
+  .rg { background: #fff; }
+  .rg-hero { background: var(--bg-soft); border-bottom: 1px solid var(--line); }
+  .rg-hero__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 64px; align-items: center; padding-block: 56px 60px; }
+  .rg-crumbs { margin-bottom: 22px; font-size: .88rem; color: var(--muted); }
+  .rg-crumbs a:hover { color: var(--teal-dark); }
+  .rg-hero h1 { font-size: clamp(2rem, 3.6vw, 2.9rem); line-height: 1.14; }
+  .rg-hero__intro { margin-top: 20px; max-width: 60ch; font-size: 1.1rem; line-height: 1.65; }
+  .rg-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 12px; }
+  .rg-hero__img { width: 100%; height: auto; aspect-ratio: 4 / 4.4; object-fit: cover; border-radius: 12px; }
+
+  .rg-layout { display: grid; grid-template-columns: minmax(0, 720px) 290px; justify-content: space-between; gap: 72px; padding-block: 64px 96px; }
+  .rg-side { grid-column: 2; grid-row: 1; position: sticky; top: 96px; align-self: start; }
+  .rg-body { grid-column: 1; grid-row: 1; min-width: 0; font-size: 1.06rem; line-height: 1.7; }
+
+  .rg-toc summary { font-weight: 600; color: var(--ink); cursor: pointer; list-style: none; }
+  .rg-toc summary::-webkit-details-marker { display: none; }
+  .rg-toc ol { list-style: none; margin-top: 10px; }
+  .rg-toc a { display: block; padding: 4px 0; font-size: .94rem; line-height: 1.4; color: var(--muted); }
+  .rg-toc a:hover, .rg-toc a[aria-current] { color: var(--teal-dark); }
+  .rg-toc a[aria-current] { font-weight: 600; }
+  .rg-card { margin-top: 26px; padding: 24px; border-radius: 12px; background: var(--bg-tint); font-size: .95rem; line-height: 1.55; }
+  .rg-card__title { margin-bottom: 8px; font-size: 1.08rem; font-weight: 600; color: var(--ink); }
+  .rg-card .btn { width: 100%; justify-content: center; margin-top: 18px; }
+  .rg-card__tel { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-top: 6px; font-weight: 600; color: var(--teal-dark); }
+
+  .rg-body section { scroll-margin-top: 96px; }
+  .rg-body section + section, .rg-cta + section { margin-top: 60px; }
+  .rg-body h2 { margin-bottom: 16px; font-size: clamp(1.55rem, 2.5vw, 2rem); line-height: 1.22; }
+  .rg-body h3 { margin: 24px 0 6px; font-family: var(--sans); font-size: 1.08rem; font-weight: 600; letter-spacing: 0; }
+  .rg-body p + p { margin-top: 16px; }
+  .rg-body section p a { color: var(--teal-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+  .rg-summary { padding: 26px 30px 28px; border-radius: 12px; background: var(--bg-tint); }
+  .rg-body .rg-summary h2 { margin-bottom: 12px; font-size: 1.4rem; }
+  .rg-summary ul { display: grid; gap: 8px; padding-left: 1.1em; }
+  .rg-summary b { color: var(--ink); font-weight: 600; }
+
+  .rg-rows { margin: 24px 0; border-top: 1px solid var(--line); }
+  .rg-rows > div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .rg-rows dt { font-weight: 600; color: var(--ink); line-height: 1.5; }
+  .rg-rows dd { margin: 0; font-size: 1rem; line-height: 1.65; }
+
+  .rg-body figure:not(.rg-review) { margin: 32px 0 0; }
+  .rg-body figure > img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: center 40%; border-radius: 12px; }
+  .rg-body figure:not(.rg-review) figcaption { margin-top: 10px; font-size: .9rem; color: var(--muted); }
+
+  .rg-steps { list-style: none; counter-reset: s; display: grid; gap: 22px; margin-top: 26px; }
+  .rg-steps li { counter-increment: s; position: relative; padding-left: 56px; }
+  .rg-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--bg-tint); color: var(--teal-dark); font-weight: 600; }
+  .rg-body .rg-steps h3 { margin: 4px 0 4px; }
+
+  .rg-cta { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin-top: 60px; padding: 30px 32px; border-radius: 12px; background: var(--navy); color: rgba(255,255,255,.84); font-size: 1rem; line-height: 1.55; }
+  .rg-cta__title { font-family: var(--serif); font-size: 1.4rem; line-height: 1.3; color: #fff; }
+  .rg-body .rg-cta p + p { margin-top: 6px; }
+  .rg-cta .btn { flex-shrink: 0; }
+  .rg-cta a:focus-visible { outline-color: #fff; }
+
+  .rg-ticks, .rg-checks { list-style: none; display: grid; gap: 14px; }
+  .rg-ticks { margin-top: 20px; }
+  .rg-ticks li { display: flex; gap: 12px; }
+  .rg-ticks :global(svg) { flex-shrink: 0; margin-top: 5px; color: var(--teal-dark); }
+  .rg-checks { gap: 0; margin-top: 18px; border-top: 1px solid var(--line); }
+  .rg-checks label { display: flex; align-items: flex-start; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .rg-checks input { flex-shrink: 0; width: 22px; height: 22px; margin-top: 3px; accent-color: var(--teal-dark); }
+  .rg-checks input:checked + span { color: var(--muted); text-decoration: line-through; }
+
+  .rg-review { margin: 30px 0 0; padding: 26px 30px 18px; border-radius: 12px; background: var(--bg-soft); }
+  .rg-review blockquote { font-family: var(--serif); font-size: 1.35rem; line-height: 1.45; color: var(--ink); }
+  .rg-review figcaption { margin: 8px 0 6px; font-size: .95rem; color: var(--muted); }
+
+  /* short laptop screens: keep the quote button in view */
+  @media (max-height: 840px) { .rg-card p:not(.rg-card__title) { display: none; } .rg-card { margin-top: 18px; padding: 18px 20px 10px; } .rg-card .btn { margin-top: 8px; } }
+  @media (max-width: 1000px) {
+    .rg-layout { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 28px 72px; }
+    .rg-side { grid-column: 1; grid-row: 1; position: static; }
+    .rg-body { grid-row: 2; max-width: 720px; }
+    .rg-card { display: none; }
+    .rg-toc { border: 1px solid var(--line); border-radius: 12px; }
+    .rg-toc summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 20px; }
+    .rg-toc summary::after { content: '+'; font-size: 1.4rem; font-weight: 400; color: var(--teal-dark); }
+    .rg-toc details[open] summary::after { content: '–'; }
+    .rg-toc ol { margin: 0; padding: 0 20px 14px; }
+    .rg-toc a { padding: 10px 0; font-size: 1rem; }
+  }
+  @media (max-width: 820px) {
+    .rg-hero__grid { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 30px 36px; }
+    .rg-hero__img { aspect-ratio: 3 / 2; object-position: center 60%; }
+  }
+  @media (max-width: 600px) {
+    .rg-actions .btn { width: 100%; justify-content: center; }
+    .rg-rows > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .rg-summary, .rg-review { padding-inline: 22px; }
+    .rg-cta { flex-direction: column; align-items: stretch; padding: 26px 22px; gap: 20px; }
+    .rg-cta .btn { justify-content: center; }
+    .rg-body section + section, .rg-cta + section { margin-top: 48px; }
+    .rg-cta { margin-top: 48px; }
+  }
+</style>
