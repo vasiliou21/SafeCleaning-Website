@@ -21,6 +21,14 @@ export const company = {
   areaServed: 'Παλλήνη & ευρύτερη Αττική',
   logo: '/images/logo.png',
   logoSmall: '/images/logo-128.webp', // header/footer mark (42px)
+  // Areas already named on the published apartment guide.
+  areas: ['Παλλήνη', 'Γέρακα', 'Γλυκά Νερά', 'Παιανία'],
+  // Google rating as seen on 2026-12-14. Update by hand when it changes.
+  googleReviews: {
+    rating: '5,0',
+    count: 21,
+    href: 'https://www.google.com/maps/search/?api=1&query=safe%20cleaning%20%CE%9B%CE%B5%CF%89%CF%86.%20%CE%9C%CE%B1%CF%81%CE%B1%CE%B8%CF%8E%CE%BD%CE%BF%CF%82%2056%20%CE%A0%CE%B1%CE%BB%CE%BB%CE%AE%CE%BD%CE%B7',
+  },
 };
 
 // Primary navigation (used by header + footer + mobile drawer)

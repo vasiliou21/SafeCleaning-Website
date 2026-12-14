@@ -8,6 +8,7 @@ import TrustStrip from '../components/TrustStrip.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { company, services, reasons, steps } from '../data/site.js';
+import { businessCleaningGuide } from '../data/business-cleaning-guide.js';
 import { TRACK_LOC, trackContactAttrs } from '../data/tracking.js';
 
 const title = 'Συνεργείο Καθαρισμού Παλλήνη & Αττική | SafeCleaning';
@@ -31,8 +32,8 @@ const homeProjects = [
           <h1>Συνεργείο καθαρισμού στην Παλλήνη & Αττική</h1>
           <p class="hero__lead">Καθαροί χώροι, με συνέπεια και αξιοπιστία</p>
           <p class="hero__sub">
-            Οικογενειακή εταιρεία καθαρισμού με έδρα την Παλλήνη. Αναλαμβάνουμε πολυκατοικίες,
-            επαγγελματικούς χώρους και κτίρια σε όλη την Αττική, με οικολογικά προϊόντα και σταθερό πρόγραμμα.
+            Εταιρεία καθαρισμού με έδρα την Παλλήνη. Αναλαμβάνουμε πολυκατοικίες,
+            επαγγελματικούς χώρους και κτίρια σε όλη την Αττική, με σταθερό πρόγραμμα.
           </p>
           <div class="hero__ctas">
             <a href="/epikoinonia" class="btn btn--light">Ζητήστε Προσφορά</a>
@@ -44,11 +45,10 @@ const homeProjects = [
               <Icon name="phone" size={18} stroke={2} /> Καλέστε μας
             </a>
           </div>
-          <div class="hero__assure">
-            <span><Icon name="check" size={16} stroke={2} /> Δωρεάν αυτοψία & προσφορά</span>
-            <span><Icon name="check" size={16} stroke={2} /> Οικολογικά προϊόντα</span>
-            <span><Icon name="check" size={16} stroke={2} /> Οικογενειακή επιχείρηση</span>
-          </div>
+          <a class="hero__rating" href={company.googleReviews.href} target="_blank" rel="noopener">
+            <span class="hero__stars" aria-hidden="true">★★★★★</span>
+            <span><b>{company.googleReviews.rating} στα 5</b> από {company.googleReviews.count} κριτικές στην Google</span>
+          </a>
         </div>
       </div>
     </div>
@@ -69,6 +69,10 @@ const homeProjects = [
       <div class="services" data-reveal data-delay="1">
         {services.map((s) => <ServiceCard service={s} />)}
       </div>
+      <p class="areas-line" data-reveal>
+        <Icon name="mappin" size={20} />
+        <span>Εξυπηρετούμε {company.areas.join(', ')} και όλη την υπόλοιπη Αττική. <a href="/epikoinonia">Ρωτήστε μας για την περιοχή σας</a></span>
+      </p>
     </div>
   </section>
 
@@ -186,6 +190,17 @@ const homeProjects = [
             Διαβάστε τον οδηγό <Icon name="arrow" size={20} />
           </a>
         </div>
+      </article>
+
+      <article class="guide-row" data-reveal>
+        <a class="guide-row__media" href={businessCleaningGuide.href} tabindex="-1" aria-hidden="true">
+          <img {...businessCleaningGuide.photo} alt="" sizes="(max-width: 760px) 92vw, 260px" loading="lazy" decoding="async" />
+        </a>
+        <div class="guide-row__copy">
+          <p class="guide-row__meta">{businessCleaningGuide.category}</p>
+          <h3><a href={businessCleaningGuide.href}>{businessCleaningGuide.title}</a></h3>
+        </div>
+        <span class="guide-row__arrow" aria-hidden="true"><Icon name="arrow" size={22} /></span>
       </article>
     </div>
   </section>
