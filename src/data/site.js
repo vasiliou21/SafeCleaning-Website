@@ -20,6 +20,7 @@ export const company = {
   region: 'Αττική',
   areaServed: 'Παλλήνη & ευρύτερη Αττική',
   logo: '/images/logo.png',
+  logoSmall: '/images/logo-128.webp', // header/footer mark (42px)
 };
 
 // Primary navigation (used by header + footer + mobile drawer)

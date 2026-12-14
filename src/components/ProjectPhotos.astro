@@ -91,7 +91,6 @@ const Container = showcase ? 'project-carousel' : 'div';
 
   .project-work--showcase { background: var(--bg-tint); padding-block: clamp(54px, 7vw, 96px); }
   .project-work--showcase .project-work__heading { max-width: 61ch; margin-bottom: clamp(26px, 4vw, 40px); }
-  .project-work--showcase h2 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1; }
   .project-work--showcase .project-work__description { margin-top: 15px; line-height: 1.6; }
   .project-work--showcase .project-work__grid {
     display: flex;
@@ -107,7 +106,8 @@ const Container = showcase ? 'project-carousel' : 'div';
   .project-work--showcase figure { flex: 0 0 var(--project-width); min-width: 0; scroll-snap-align: center; }
   .project-work--showcase img { aspect-ratio: 1.12; object-position: center 57%; border-radius: 3px; transition: filter 300ms ease; }
   .project-work--showcase figure:hover img { filter: brightness(1.06); }
-  .project-work--showcase figcaption { padding: 14px 0 12px; font-size: clamp(1.1rem, 1.5vw, 1.5rem); }
+  .project-work--showcase figcaption { padding: 14px 0 12px; font-size: clamp(1.1rem, 1.3vw, 1.35rem); line-height: 1.4; }
+  .project-work--showcase figcaption :global(svg) { flex-shrink: 0; }
   .project-work--showcase a::after { inset: 0; }
   .project-work--showcase a:focus-visible { outline: 2px solid var(--teal-dark); outline-offset: -2px; }
   project-carousel { display: block; }
@@ -134,7 +134,18 @@ const Container = showcase ? 'project-carousel' : 'div';
   }
 
   @media (max-width: 700px) {
-    .project-work--showcase .project-work__grid { --project-width: 78vw; }
+    /* one card at a time: line it up with the page gutter */
+    .project-work--showcase .project-work__grid {
+      --project-width: 78vw;
+      --gutter: 24px;
+      padding-inline: var(--gutter) calc(100% - var(--project-width) - var(--gutter));
+      scroll-padding-inline-start: var(--gutter);
+    }
+    .project-work--showcase figure { scroll-snap-align: start; }
+  }
+
+  @media (max-width: 480px) {
+    .project-work--showcase .project-work__grid { --gutter: 18px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
