@@ -14,6 +14,7 @@ const absolute = (path) => new URL(path, site).href;
 
 const toc = [
   ['perilamvanei', 'Τι περιλαμβάνει'],
+  ['neodmito', 'Νεόδμητο ή ανακαίνιση'],
   ['epifaneies', 'Σκόνη, στόκος και μπογιές'],
   ['pote', 'Πότε να γίνει'],
   ['kostos', 'Τι επηρεάζει το κόστος'],
@@ -40,6 +41,15 @@ const residues = [
   ['Ταινίες και αυτοκόλλητα', 'Όσο μένουν στον ήλιο, τόσο πιο δύσκολα βγαίνουν. Ζητήστε από τα συνεργεία να αφαιρέσουν τις προστασίες πριν φύγουν.'],
   ['Ξύλινο δάπεδο', 'Ελάχιστο νερό και καλά στυμμένο πανί. Ρωτήστε όποιον το τοποθέτησε ή το λούστραρε πότε μπορεί να καθαριστεί.'],
 ];
+
+const newBuild = [
+  ['Υπολείμματα', 'Στο νεόδμητο υπάρχουν τσιμέντο, στόκοι, ταινίες και αυτοκόλλητα σε όλο το σπίτι. Στην ανακαίνιση μένουν κυρίως εκεί όπου έγιναν εργασίες, ενώ η σκόνη πηγαίνει παντού.'],
+  ['Έκταση', 'Το νεόδμητο καθαρίζεται ολόκληρο. Στην ανακαίνιση μπορεί να χρειάζονται λιγότεροι χώροι, όπως κουζίνα, μπάνιο και οι διπλανοί τους.'],
+  ['Έπιπλα', 'Το νεόδμητο είναι συνήθως άδειο. Σε σπίτι που ανακαινίστηκε με τα έπιπλα μέσα, υπολογίστε χρόνο για μετακίνηση και για καθαρισμό στις υφασμάτινες επιφάνειες.'],
+  ['Συνεννόηση', 'Στο νεόδμητο μιλήστε με τον κατασκευαστή για την ημέρα παράδοσης, το νερό και το ρεύμα. Στην ανακαίνιση συντονίζεστε με τα συνεργεία σας.'],
+];
+
+const publishedText = new Intl.DateTimeFormat('el-GR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Athens' }).format(new Date(guide.published));
 
 const timeline = [
   ['Τελειώνουν όλα τα συνεργεία', 'Ηλεκτρολόγος, υδραυλικός, ελαιοχρωματιστής και κουφώματα. Αν γυρίσει κάποιος για τρύπες ή τριψίματα, η σκόνη ξανάρχεται.'],
@@ -90,6 +100,7 @@ const faq = [
 
 const articleLd = {
   '@context': 'https://schema.org', '@type': 'Article',
+  datePublished: guide.published, dateModified: guide.published,
   headline: guide.title, description: guide.excerpt, inLanguage: 'el-GR',
   author: { '@type': 'Organization', name: company.name },
   publisher: { '@type': 'Organization', name: company.name, logo: { '@type': 'ImageObject', url: absolute(company.logo) } },
@@ -115,6 +126,7 @@ const phoneAttrs = trackContactAttrs(TRACK_LOC.GUIDE, { phoneType: 'mobile' });
         <div>
           <p class="rg-crumbs"><a href="/">Αρχική</a> / <a href="/blog">Οδηγοί</a> / Αρχικοί καθαρισμοί</p>
           <h1>{guide.title}</h1>
+          <p class="rg-date">Δημοσιεύτηκε στις <time datetime={guide.published}>{publishedText}</time></p>
           <p class="rg-hero__intro">Ο καθαρισμός μετά από ανακαίνιση αφαιρεί τη σκόνη, τους στόκους και τις μπογιές που αφήνουν τα συνεργεία, ώστε ο χώρος να είναι έτοιμος για χρήση. Εδώ θα δείτε τι να ζητήσετε, πότε να τον κλείσετε και τι αλλάζει την τιμή.</p>
           <div class="rg-actions">
             <a href="/epikoinonia" class="btn btn--solid">Κλείστε δωρεάν αυτοψία</a>
@@ -157,7 +169,13 @@ const phoneAttrs = trackContactAttrs(TRACK_LOC.GUIDE, { phoneType: 'mobile' });
           <h2>Τι περιλαμβάνει ο καθαρισμός μετά από ανακαίνιση</h2>
           <p>Η σκόνη από τα τριψίματα δεν μένει μόνο στο πάτωμα. Μπαίνει σε ντουλάπια, ράγες και πρίζες, ακόμα και σε δωμάτια που δεν είχαν εργασίες. Μια πλήρης λίστα καλύπτει τα παρακάτω.</p>
           <dl class="rg-rows">{rooms.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-          <p>Δείτε και την υπηρεσία μας για <a href="/ypiresies/archikoi-katharismoi/">αρχικούς καθαρισμούς νεόδμητων και ανακαινισμένων χώρων</a>.</p>
+        </section>
+
+        <section id="neodmito">
+          <h2>Καθαρισμός νεόδμητου σπιτιού ή μετά από ανακαίνιση: τι αλλάζει</h2>
+          <p>Οι εργασίες μοιάζουν, αλλά ένα νεόδμητο σπίτι δεν έχει καθαριστεί ποτέ. Πείτε στο συνεργείο από την αρχή ποια περίπτωση είναι η δική σας, γιατί αλλάζουν ο χρόνος και η προσφορά.</p>
+          <dl class="rg-rows">{newBuild.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          <p>Δείτε και την υπηρεσία μας για <a href="/ypiresies/archikoi-katharismoi/">αρχικό καθαρισμό νεόδμητων και ανακαινισμένων χώρων</a>.</p>
         </section>
 
         <section id="epifaneies">
@@ -198,6 +216,7 @@ const phoneAttrs = trackContactAttrs(TRACK_LOC.GUIDE, { phoneType: 'mobile' });
 
         <section id="prosfora">
           <h2>Τι πρέπει να γράφει η προσφορά</h2>
+          <p>Πριν επιλέξετε συνεργείο καθαρισμού μετά από ανακαίνιση, ζητήστε γραπτή προσφορά που να απαντά στα παρακάτω:</p>
           <ul class="rg-ticks">{offer.map((t) => <li><Icon name="check" size={18} stroke={2.2} /> <span>{t}</span></li>)}</ul>
         </section>
 
@@ -256,7 +275,8 @@ const phoneAttrs = trackContactAttrs(TRACK_LOC.GUIDE, { phoneType: 'mobile' });
   .rg-crumbs { margin-bottom: 22px; font-size: .88rem; color: var(--muted); }
   .rg-crumbs a:hover { color: var(--teal-dark); }
   .rg-hero h1 { font-size: clamp(2rem, 3.6vw, 2.9rem); line-height: 1.14; }
-  .rg-hero__intro { margin-top: 20px; max-width: 60ch; font-size: 1.1rem; line-height: 1.65; }
+  .rg-date { margin-top: 14px; font-size: .9rem; color: var(--muted); }
+  .rg-hero__intro { margin-top: 14px; max-width: 60ch; font-size: 1.1rem; line-height: 1.65; }
   .rg-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 12px; }
   .rg-hero__img { width: 100%; height: auto; aspect-ratio: 4 / 4.4; object-fit: cover; border-radius: 12px; }
 
