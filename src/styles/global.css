@@ -46,7 +46,7 @@ p { text-wrap: pretty; }
 
 /* keyboard focus: teal on light surfaces, white on the navy ones */
 :focus-visible { outline: 2px solid var(--teal-dark); outline-offset: 3px; }
-:is(.hero, .shero, .pagehero, .ctaband, .statement, .quote__intro, .featured-guide, .footer, .callbar, .cc) :focus-visible { outline-color: #fff; }
+:is(.hero, .shero, .pagehero, .ctaband, .statement, .quote__intro, .featured-guide, .guide-hero, .guide-block--ink, .guide-block--mistakes, .local-block, .footer, .callbar, .cc) :focus-visible { outline-color: #fff; }
 .featured-guide__media:focus-visible, .callbar a:focus-visible { outline-offset: -4px; }
 
 .eyebrow {
